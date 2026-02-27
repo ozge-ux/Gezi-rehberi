@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zonguldak Feneri - Aktiviteler ve Harita</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #e3f2fd;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #1565c0;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      width: 80%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      background-color: #64b5f6;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      width: 80%;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #0d47a1;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav a:hover {
+      background-color: #bbdefb;
+    }
+
+    .nav-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 5px;
+      object-fit: cover;
+      border-radius: 8px;
+      background-color: white;
+      padding: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .content-section {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 80%;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .content-title {
+      font-size: 2em;
+      color: #1565c0;
+      border-bottom: 3px solid #1565c0;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .activities-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .activities-list li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .activity-emoji {
+      font-size: 1.5em;
+      margin-right: 15px;
+    }
+
+    .activity-text {
+      line-height: 1.6;
+    }
+
+    #map {
+      height: 500px;
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1565c0;
+      color: white;
+      border-radius: 10px;
+      width: 80%;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .popup-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #1565c0;
+      text-decoration: underline;
+    }
+  </style>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<header>
+  <h1>Zonguldak Feneri</h1>
+  <nav>
+    <a href="index.html">
+      <img src="hakkinda.jpg" alt="Ana Sayfa" class="nav-icon">
+      Ana Sayfa
+    </a>
+    <a href="hakkinda.html">
+      <img src="hakkinda.jpg" alt="Hakkında" class="nav-icon">
+      Hakkında
+    </a>
+    <a href="konum.html">
+      <img src="harita.jpg" alt="Konum" class="nav-icon">
+      Konum
+    </a>
+    <a href="galeri.html">
+      <img src="galeri.jpg" alt="Galeri" class="nav-icon">
+      Galeri
+    </a>
+  </nav>
+</header>
+
+<div class="content-section">
+  <h2 class="content-title">Aktiviteler</h2>
+  <ul class="activities-list">
+    <li><span class="activity-emoji">🚶‍♂️</span><span class="activity-text"><strong>Fener Ziyareti:</strong> Tarihi Zonguldak Feneri’ni yakından keşfedin.</span></li>
+    <li><span class="activity-emoji">🌅</span><span class="activity-text"><strong>Manzara İzleme:</strong> Gün batımında Karadeniz’in muhteşem manzarasına tanıklık edin.</span></li>
+    <li><span class="activity-emoji">📸</span><span class="activity-text"><strong>Fotoğrafçılık:</strong> Deniz ve fener arka planında unutulmaz kareler yakalayın.</span></li>
+    <li><span class="activity-emoji">🚶‍♀️</span><span class="activity-text"><strong>Sahil Yürüyüşü:</strong> Fener çevresindeki yürüyüş yollarında gezintiye çıkın.</span></li>
+  </ul>
+</div>
+
+<div id="map"></div>
+
+<footer>
+  <p>© 2025 Zonguldak Feneri - Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+  var map = L.map('map').setView([41.4528, 31.7831], 17);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap Katkıcıları'
+  }).addTo(map);
+
+  var lighthouseIcon = L.icon({
+    iconUrl: 'fener-icon.png',
+    iconSize: [40, 40]
+  });
+
+  var sunsetIcon = L.icon({
+    iconUrl: 'sunset-icon.png',
+    iconSize: [40, 40]
+  });
+
+  var photoIcon = L.icon({
+    iconUrl: 'camera-icon.png',
+    iconSize: [40, 40]
+  });
+
+  var walkIcon = L.icon({
+    iconUrl: 'walk-icon.png',
+    iconSize: [40, 40]
+  });
+
+  L.marker([41.4528, 31.7831], {icon: lighthouseIcon}).addTo(map)
+    .bindTooltip("Fener Ziyareti", {permanent: true, direction: "right"})
+    .bindPopup(`<b>Fener Ziyareti</b><br>Adres: Zonguldak Feneri<br>Tarihi deniz fenerini keşfedin.<br>
+      <a class="popup-link" href="https://www.google.com/maps/dir/?api=1&destination=41.4528,31.7831" target="_blank">📍 Yol tarifi al</a>`);
+
+  L.marker([41.4525, 31.7835], {icon: sunsetIcon}).addTo(map)
+    .bindTooltip("Manzara Noktası", {permanent: true, direction: "right"})
+    .bindPopup(`<b>Manzara Noktası</b><br>Fenerin arka kısmında gün batımı izlenebilir.<br>
+      <a class="popup-link" href="https://www.google.com/maps/dir/?api=1&destination=41.4525,31.7835" target="_blank">📍 Yol tarifi al</a>`);
+
+  L.marker([41.4530, 31.7830], {icon: photoIcon}).addTo(map)
+    .bindTooltip("Fotoğraf Noktası", {permanent: true, direction: "right"})
+    .bindPopup(`<b>Fotoğraf Noktası</b><br>Manzaralı çekim için ideal nokta.<br>
+      <a class="popup-link" href="https://www.google.com/maps/dir/?api=1&destination=41.4530,31.7830" target="_blank">📍 Yol tarifi al</a>`);
+
+  L.marker([41.4532, 31.7828], {icon: walkIcon}).addTo(map)
+    .bindTooltip("Sahil Yolu", {permanent: true, direction: "right"})
+    .bindPopup(`<b>Sahil Yürüyüşü</b><br>Fener çevresinde sahil boyunca yürüyüş yapabilirsiniz.<br>
+      <a class="popup-link" href="https://www.google.com/maps/dir/?api=1&destination=41.4532,31.7828" target="_blank">📍 Yol tarifi al</a>`);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filyos Kalesi - Hakkında Bilgi</title>
+    <style>
+        /* Genel Stiller (Gökgöl örneğinden alınmıştır) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #e6ffe6; /* Açık yeşil arka plan */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+        }
+        header, nav, footer, .controls-container, .content-section {
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            background-color: white; /* Beyaz zemin */
+        }
+        header {
+            background-color: #2e8b57; /* Koyu yeşil başlık */
+            color: white;
+            padding: 20px;
+        }
+        nav {
+            background-color: #66cdaa; /* Açık deniz yeşili navigasyon */
+            padding: 10px;
+            display: flex;
+            justify-content: center; /* NAVİGASYON ÇUBUĞUNU ORTALAR */
+            gap: 15px;
+        }
+        nav a {
+            color: #006400; /* Koyu yeşil link rengi */
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        nav a:hover {
+            background-color: #b2f0b2; /* Açık yeşil hover */
+        }
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .nav-text {
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .controls-container {
+            background-color: #c1e1c1; /* Açık yeşil kontrol alanı */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 600px;
+        }
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: flex-start;
+        }
+        .language-selector label {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #006400;
+        }
+        #language {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            flex-grow: 1;
+        }
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+        .player-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .player-button {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #006400;
+        }
+        .progress-bar-container {
+            flex-grow: 1;
+            background-color: #e6ffe6;
+            border-radius: 5px;
+            height: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background-color: #2e8b57;
+            height: 100%;
+            width: 0%;
+        }
+        #speedControl {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+        .content-section {
+            padding: 30px;
+            text-align: left;
+        }
+        .content-title {
+            font-size: 2em;
+            color: #2e8b57;
+            border-bottom: 3px solid #2e8b57;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .content-text {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        footer {
+            background-color: #2e8b57;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Filyos Kalesi</h1>
+    <nav>
+        <a href="index.html">
+            <img src="hakkinda.jpg" alt="Hakkında" class="nav-icon">
+            <span class="nav-text">Hakkında</span>
+        </a>
+        <a href="konum.html">
+            <img src="harita.jpg" alt="Konum" class="nav-icon">
+            <span class="nav-text">Konum</span>
+        </a>
+        <a href="aktiviteler.html">
+            <img src="aktiviteler.jpg" alt="Aktiviteler" class="nav-icon">
+            <span class="nav-text">Aktiviteler</span>
+        </a>
+        <a href="galeri.html">
+            <img src="galeri.jpg" alt="Galeri" class="nav-icon">
+            <span class="nav-text">Galeri</span>
+        </a>
+    </nav>
+</header>
+
+<div class="controls-container">
+    <div class="language-selector">
+        <label for="language">Dil Seçin:</label>
+        <select id="language">
+            <option value="tr">Türkçe</option>
+            <option value="en">İngilizce</option>
+            <option value="de">Almanca</option>
+            <option value="ar">Arapça</option>
+        </select>
+    </div>
+
+    <div class="audio-player">
+        <div class="player-controls">
+            <button class="player-button" id="prevButton">⏮️</button>
+            <button class="player-button" id="playButton">▶️</button>
+            <button class="player-button" id="pauseButton" style="display: none;">⏸️</button>
+            <button class="player-button" id="nextButton">⏭️</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <select id="speedControl">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+        </select>
+    </div>
+</div>
+
+<div class="content-section">
+    <h2 class="content-title" id="title">Hakkında Bilgi</h2>
+    <p class="content-text" id="content">
+        Zonguldak'ın şirin beldesi Filyos'ta, denize hakim bir noktada yükselen Filyos Kalesi, tarihi dokusuyla ziyaretçilerini büyülemektedir. Kalenin Romalılar döneminde inşa edildiği düşünülmekte olup, yüzyıllar boyunca farklı medeniyetlere ev sahipliği yapmıştır. Stratejik konumu sayesinde önemli bir savunma noktası olmuş ve günümüze kadar ayakta kalmayı başarmıştır. Kale, surları, kuleleri ve iç yapılarıyla geçmişin izlerini taşımaktadır. Ziyaretçiler, kaleden muhteşem deniz manzarasının keyfini çıkarabilir ve tarihin derinliklerine doğru bir yolculuğa çıkabilirler.
+    </p>
+</div>
+
+<footer>
+    <p>© 2025 Filyos Kalesi - Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+    const titleElement = document.getElementById('title');
+    const contentElement = document.getElementById('content');
+    const languageSelector = document.getElementById('language');
+    const playButton = document.getElementById('playButton');
+    const pauseButton = document.getElementById('pauseButton');
+    const progressBar = document.getElementById('progressBar');
+    const speedControl = document.getElementById('speedControl');
+    let audio = new Audio(); // Başlangıçta boş bir Audio nesnesi oluşturuyoruz
+    let isPlaying = false;
+    let audioInterval;
+
+    const audioFiles = {
+        tr: "hakkindatr.mp3", // Kendi ses dosyalarınızın adlarını buraya girin
+        en: "hakkindaeng.mp3",
+        de: "hakkindaalm.mp3",
+        ar: "hakkindaarab.mp3"
+    };
+
+    // Basit bir i18next benzeri işlevsellik (daha kapsamlı bir kütüphane yerine)
+    const translations = {
+        tr: {
+            title: "Hakkında Bilgi",
+            content: `Zonguldak'ın şirin beldesi Filyos'ta, denize hakim bir noktada yükselen Filyos Kalesi, tarihi dokusuyla ziyaretçilerini büyülemektedir. Kalenin Romalılar döneminde inşa edildiği düşünülmekte olup, yüzyıllar boyunca farklı medeniyetlere ev sahipliği yapmıştır. Stratejik konumu sayesinde önemli bir savunma noktası olmuş ve günümüze kadar ayakta kalmayı başarmıştır. Kale, surları, kuleleri ve iç yapılarıyla geçmişin izlerini taşımaktadır. Ziyaretçiler, kaleden muhteşem deniz manzarasının keyfini çıkarabilir ve tarihin derinliklerine doğru bir yolculuğa çıkabilirler.`
+        },
+        en: {
+            title: "About Filyos Castle",
+            content: `Located in the charming town of Filyos in Zonguldak, Filyos Castle stands proudly on a point overlooking the sea, captivating visitors with its historical texture. The castle is believed to have been built during the Roman period and has been home to various civilizations throughout the centuries. Its strategic location made it an important defense point, and it has managed to survive to the present day. The castle bears the traces of the past with its walls, towers, and inner structures. Visitors can enjoy the magnificent sea view from the castle and embark on a journey into the depths of history.`
+        },
+        de: {
+            title: "Über die Burg Filyos",
+            content: `Die Burg Filyos, die sich in der reizvollen Stadt Filyos in Zonguldak befindet und an einem Punkt mit Meerblick thront, bezaubert Besucher mit ihrer historischen Textur. Es wird angenommen, dass die Burg während der Römerzeit erbaut wurde und im Laufe der Jahrhunderte verschiedenen Zivilisationen als Heimat diente. Ihre strategische Lage machte sie zu einem wichtigen Verteidigungspunkt, und sie hat es geschafft, bis heute zu überdauern. Die Burg trägt mit ihren Mauern, Türmen und Innenstrukturen die Spuren der Vergangenheit. Besucher können von der Burg aus den herrlichen Meerblick genießen und sich auf eine Reise in die Tiefen der Geschichte begeben.`
+        },
+        ar: {
+            title: "حول قلعة فيليوس",
+            content: `تقع قلعة فيليوس في مدينة فيليوس الساحرة في زونغولداك، وتنتصب بفخر على نقطة تطل على البحر، وتأسر الزوار بنسيجها التاريخي. يُعتقد أن القلعة بُنيت خلال الفترة الرومانية وكانت موطنًا لحضارات مختلفة عبر القرون. لقد جعل موقعها الاستراتيجي منها نقطة دفاعية مهمة، وقد تمكنت من البقاء صامدة حتى يومنا هذا. تحمل القلعة آثار الماضي بأسوارها وأبراجها وهياكلها الداخلية. يمكن للزوار الاستمتاع بمنظر البحر الرائع من القلعة والشروع في رحلة إلى أعماق التاريخ.`
+        }
+    };
+
+    function updateContent(lang) {
+        const translation = translations[lang] || translations['tr']; // Varsayılan olarak Türkçe
+        titleElement.textContent = translation.title;
+        contentElement.textContent = translation.content;
+    }
+
+    function updateAudioSource(lang) {
+        if (audioFiles[lang]) {
+            audio.src = audioFiles[lang];
+            isPlaying = false;
+            playButton.style.display = 'inline';
+            pauseButton.style.display = 'none';
+            progressBar.style.width = '0%';
+        }
+    }
+
+    languageSelector.addEventListener('change', function () {
+        const selectedLanguage = languageSelector.value;
+        updateContent(selectedLanguage);
+        updateAudioSource(selectedLanguage);
+    });
+
+    playButton.addEventListener('click', function () {
+        if (!isPlaying && audio.src) { // Ses kaynağı kontrolü eklendi
+            audio.play().catch(error => console.error("Ses oynatılamadı:", error));
+            playButton.style.display = 'none';
+            pauseButton.style.display = 'inline';
+            isPlaying = true;
+            updateProgress();
+        } else if (!audio.src) {
+            console.warn("Lütfen önce bir ses dosyası seçin veya ses dosyalarının doğru yüklendiğinden emin olun.");
+        }
+    });
+
+    pauseButton.addEventListener('click', function () {
+        if (isPlaying && audio.src) { // Ses kaynağı kontrolü eklendi
+            audio.pause();
+            playButton.style.display = 'inline';
+            pauseButton.style.display = 'none';
+            isPlaying = false;
+            clearInterval(audioInterval);
+        }
+    });
+
+    function updateProgress() {
+        if (isPlaying && audio.src) { // Ses kaynağı kontrolü eklendi
+            audioInterval = setInterval(function () {
+                const progress = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = progress + '%';
+            }, 100);
+        } else {
+            clearInterval(audioInterval);
+        }
+    }
+
+    speedControl.addEventListener('change', function () {
+        if (audio.src) { // Ses kaynağı kontrolü eklendi
+            audio.playbackRate = parseFloat(speedControl.value);
+        }
+    });
+
+    const seekBackwardButton = document.getElementById('prevButton');
+    const seekForwardButton = document.getElementById('nextButton');
+    const skipTime = 10; // Saniye cinsinden ileri/geri sarma miktarı
+
+    seekBackwardButton.addEventListener('click', function() {
+        if (audio.src) { // Ses kaynağı kontrolü eklendi
+            audio.currentTime = Math.max(0, audio.currentTime - skipTime);
+        }
+    });
+
+    seekForwardButton.addEventListener('click', function() {
+        if (audio.src) { // Ses kaynağı kontrolü eklendi
+            audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + skipTime);
+        }
+    });
+
+    // Sayfa yüklendiğinde varsayılan dili ayarla ve sesi yükle
+    updateContent('tr');
+    updateAudioSource('tr');
+</script>
+</body>
+</html>

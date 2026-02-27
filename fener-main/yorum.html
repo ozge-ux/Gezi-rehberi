@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yorum Sistemi - Girişli</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+    }
+
+    #container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #004d40;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00695c;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #e0f2f1;
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #logoutBtn {
+      background: #b71c1c;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      input, textarea, button {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Yorum Sayfası</h1>
+
+  <div id="container">
+    <!-- Giriş / Kayıt Formu -->
+    <div id="authForm">
+      <h2>Giriş Yap / Kayıt Ol</h2>
+      <input type="text" id="username" placeholder="Kullanıcı adı"/>
+      <input type="password" id="password" placeholder="Şifre"/>
+      <button onclick="login()">Giriş Yap</button>
+      <button onclick="register()">Kayıt Ol</button>
+    </div>
+
+    <!-- Hoşgeldin & Çıkış -->
+    <div id="welcomeSection" class="hidden">
+      <h2 id="welcomeText"></h2>
+      <button id="logoutBtn" onclick="logout()">Çıkış Yap</button>
+    </div>
+
+    <!-- Yorum Alanı -->
+    <div id="commentSection" class="hidden">
+      <h3>Yorum Yap</h3>
+      <textarea id="yorumInput" placeholder="Yorumunuzu yazın..." rows="4"></textarea>
+      <button onclick="yorumEkle()">Gönder</button>
+
+      <h3>Yorumlar:</h3>
+      <ul id="yorumListesi"></ul>
+    </div>
+  </div>
+
+  <script>
+    function register() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      if (!user || !pass) {
+        alert("Lütfen tüm alanları doldurun.");
+        return;
+      }
+
+      if (localStorage.getItem("user_" + user)) {
+        alert("Bu kullanıcı adı zaten kayıtlı.");
+        return;
+      }
+
+      localStorage.setItem("user_" + user, pass);
+      alert("Kayıt başarılı! Artık giriş yapabilirsiniz.");
+    }
+
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      const storedPass = localStorage.getItem("user_" + user);
+      if (storedPass === pass) {
+        localStorage.setItem("activeUser", user);
+        showLoggedIn(user);
+      } else {
+        alert("Geçersiz kullanıcı adı veya şifre.");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("activeUser");
+      document.getElementById("authForm").classList.remove("hidden");
+      document.getElementById("commentSection").classList.add("hidden");
+      document.getElementById("welcomeSection").classList.add("hidden");
+    }
+
+    function showLoggedIn(user) {
+      document.getElementById("authForm").classList.add("hidden");
+      document.getElementById("commentSection").classList.remove("hidden");
+      document.getElementById("welcomeSection").classList.remove("hidden");
+      document.getElementById("welcomeText").textContent = "Hoş geldin, " + user + "!";
+    }
+
+    function yorumEkle() {
+      const yorumInput = document.getElementById("yorumInput");
+      const yorumListesi = document.getElementById("yorumListesi");
+
+      const yorum = yorumInput.value.trim();
+      if (yorum === "") {
+        alert("Lütfen bir yorum yazınız.");
+        return;
+      }
+
+      const li = document.createElement("li");
+      const user = localStorage.getItem("activeUser");
+      li.textContent = user + ": " + yorum;
+      yorumListesi.appendChild(li);
+
+      yorumInput.value = "";
+    }
+
+    // Sayfa açıldığında oturum varsa devam et
+    window.onload = function () {
+      const activeUser = localStorage.getItem("activeUser");
+      if (activeUser) {
+        showLoggedIn(activeUser);
+      }
+    };
+  </script>
+
+</body>
+</html>

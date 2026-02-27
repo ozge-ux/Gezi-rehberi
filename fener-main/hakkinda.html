@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+ <script src="https://unpkg.com/i18next@21.6.14/i18next.min.js"></script>
+    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonguldak Feneri</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Temel Stiller (Öncekiyle Aynı) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f2f2f2;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+        }
+        header, nav, footer {
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        header {
+            background-color: #444;
+            color: white;
+            padding: 20px;
+        }
+        nav {
+            background-color: #666;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        nav a:hover {
+            background-color: #888;
+        }
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .nav-text {
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .content-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .content-title {
+            font-size: 2em;
+            color: #444;
+            border-bottom: 3px solid #444;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .content-text {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        footer {
+            background-color: #444;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* Dil ve Ses Kontrolleri (Öncekiyle Aynı) */
+        .controls-container {
+            background-color: #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: flex-start;
+        }
+        .language-selector label {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #222;
+        }
+        #language {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            flex-grow: 1;
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+        .player-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .player-button {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #222;
+        }
+        .progress-bar-container {
+            flex-grow: 1;
+            background-color: #ccc;
+            border-radius: 5px;
+            height: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background-color: #444;
+            height: 100%;
+            width: 0%;
+        }
+        #speedControl {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+    </style>
+    <script src="https://unpkg.com/i18next@21.6.14/i18next.min.js"></script>
+    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Zonguldak Feneri</h1>
+    <nav>
+        <a href="index.html">
+            <img src="hakkinda.jpg" alt="Hakkında" class="nav-icon">
+            <span class="nav-text">Hakkında</span>
+        </a>
+        <a href="konum.html">
+            <img src="harita.jpg" alt="Konum" class="nav-icon">
+            <span class="nav-text">Konum</span>
+        </a>
+        <a href="sergiler.html">
+            <img src="aktiviteler.jpg" alt="Aktiviteler" class="nav-icon">
+            <span class="nav-text">Aktiviteler</span>
+        </a>
+        <a href="galeri.html">
+            <img src="galeri.jpg" alt="Galeri" class="nav-icon">
+            <span class="nav-text">Galeri</span>
+        </a>
+    </nav>
+</header>
+
+<div class="controls-container">
+    <div class="language-selector">
+        <label for="language">Dil Seçin:</label>
+        <select id="language">
+            <option value="tr">Türkçe</option>
+            <option value="en">İngilizce</option>
+            <option value="ar">Arapça</option>
+            <option value="de">Almanca</option>
+        </select>
+    </div>
+    <div class="audio-player">
+        <div class="player-controls">
+            <button class="player-button" id="prevButton">⏮️</button>
+            <button class="player-button" id="playButton">▶️</button>
+            <button class="player-button" id="pauseButton" style="display: none;">⏸️</button>
+            <button class="player-button" id="nextButton">⏭️</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <select id="speedControl">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+        </select>
+    </div>
+</div>
+
+
+<div class="content-section">
+    <h2 class="content-title" id="title">Hakkında Bilgi</h2>
+    <p class="content-text" id="content">Zonguldak Feneri'nin (Deniz Feneri) tarihi, Zonguldak şehrinin ve özellikle Fener Mahallesi'nin gelişimiyle yakından ilişkilidir. İşte detaylı bir anlatım: Kuruluşu ve İlk Yıllar: Zonguldak'ta kömür üretiminin artmasıyla birlikte, bölgede yaşayan Fransız şirket yöneticileri ve çalışanları için 1893-1896 yılları arasında "Fransız Mahallesi" olarak bilinen bir yerleşim yeri belirlenmiştir. Bu bölge, bugünkü Fener Mahallesi'nin temelini oluşturmuştur. Zonguldak Feneri'nin (Deniz Feneri) kendisi ise bu yerleşim yerinin ucunda, denize hakim bir noktada 1908 yılında inşa edilmiştir. Fenerin yapılmasıyla birlikte, "Fransız Mahallesi" zamanla halk arasında "Fener Mahallesi" olarak anılmaya başlanmıştır. Ancak resmi kayıtlarda bölgenin adı coğrafi yapısından esinlenilerek "Yayla Mahallesi" olarak geçmektedir. Fener Mahallesi'nin Gelişimi: Fener Mahallesi, konumu itibarıyla her zaman önemli bir yerleşim yeri olmuştur. Fransızların bölgeden ayrılması ve Cumhuriyetin ilanıyla birlikte, kömür üretiminin millileştirilmesi sürecinde de önemini korumuştur. 1940'lı yıllardan itibaren, bölgeye kamu görevlileri ve işçi lojmanları da eklenmeye başlanmıştır. Zamanla konutların yanı sıra okul, çarşı, sosyal ve spor tesisleri de inşa edilerek Fener Mahallesi bugünkü canlı yapısına kavuşmuştur. Günümüzde Fener Mahallesi, valilik konağı, çeşitli sosyal tesisler, işletmeler, spor alanları, yürüyüş yolları ve çocuk parkı gibi birçok imkanı barındırmaktadır. 278.000 metrekarelik bir alana yayılan mahalle, hala bir yerleşim yeri olarak kullanılmaktadır. Deniz Fenerinin Özellikleri: Zonguldak Feneri, 9 metre yüksekliğinde, tek katlı, yığma kagir bir yapıdır. Çatısı kırma çatı şeklinde olup Marsilya kiremitleriyle kaplıdır. T planlı bir yapıya sahip olan fenerin giriş kapısı ön cephededir. 1985 yılından itibaren elektrikle çalışmaktadır. 500 Watt gücündeki ışığı, 20 deniz mili uzaklıktan görülebilmektedir. Günümüzdeki Önemi: Zonguldak Feneri, hem denizcilik açısından önemli bir kılavuzluk görevi görmekte hem de bulunduğu Fener Mahallesi'nin sembollerinden biri haline gelmiştir. Fener Mahallesi, doğal güzellikleri, tarihi geçmişi ve kültürel özellikleriyle Zonguldak'ın korunması gereken önemli bir bölgesidir ve kentsel sit alanı olarak tescil edilmiştir. Özetle, Zonguldak Feneri sadece bir deniz feneri olmanın ötesinde, etrafında gelişen Fener Mahallesi'nin kimliğini oluşturan önemli bir tarihi yapıdır. Kömür madenciliğinin bölgedeki etkisiyle şekillenen bu mahalle, fenerin inşasıyla birlikte bugünkü adını almış ve zaman içinde Zonguldak'ın önemli yaşam alanlarından biri haline gelmiştir.</p>
+</div>
+
+<footer>
+    <p>© 2025 Zonguldak Feneri - Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+    const titleElement = document.getElementById('title');
+    const contentElement = document.getElementById('content');
+    const languageSelector = document.getElementById('language');
+    const playButton = document.getElementById('playButton');
+    const pauseButton = document.getElementById('pauseButton');
+    const progressBar = document.getElementById('progressBar');
+    const speedControl = document.getElementById('speedControl');
+    let audio = new Audio();
+    let isPlaying = false;
+    let audioInterval;
+
+    const audioFiles = {
+        tr: "hakkindatr.mp3",
+        en: "hakkindaeng.mp3",
+        de: "hakkindaalm.mp3",
+        ar: "hakkindaarab.mp3"
+    };
+
+    i18next
+        .use(i18nextBrowserLanguageDetector)
+        .init({
+            fallbackLng: 'tr',
+            debug: true,
+            resources: {
+                tr: {
+                    translation: {
+                        title: "Zonguldak Feneri Hakkında",
+                        content: "Zonguldak Feneri'nin (Deniz Feneri) tarihi, Zonguldak şehrinin ve özellikle Fener Mahallesi'nin gelişimiyle yakından ilişkilidir. İşte detaylı bir anlatım: Kuruluşu ve İlk Yıllar: Zonguldak'ta kömür üretiminin artmasıyla birlikte, bölgede yaşayan Fransız şirket yöneticileri ve çalışanları için 1893-1896 yılları arasında \"Fransız Mahallesi\" olarak bilinen bir yerleşim yeri belirlenmiştir. Bu bölge, bugünkü Fener Mahallesi'nin temelini oluşturmuştur. Zonguldak Feneri'nin (Deniz Feneri) kendisi ise bu yerleşim yerinin ucunda, denize hakim bir noktada 1908 yılında inşa edilmiştir. Fenerin yapılmasıyla birlikte, \"Fransız Mahallesi\" zamanla halk arasında \"Fener Mahallesi\" olarak anılmaya başlanmıştır. Ancak resmi kayıtlarda bölgenin adı coğrafi yapısından esinlenilerek \"Yayla Mahallesi\" olarak geçmektedir. Fener Mahallesi'nin Gelişimi: Fener Mahallesi, konumu itibarıyla her zaman önemli bir yerleşim yeri olmuştur. Fransızların bölgeden ayrılması ve Cumhuriyetin ilanıyla birlikte, kömür üretiminin millileştirilmesi sürecinde de önemini korumuştur. 1940'lı yıllardan itibaren, bölgeye kamu görevlileri ve işçi lojmanları da eklenmeye başlanmıştır. Zamanla konutların yanı sıra okul, çarşı, sosyal ve spor tesisleri de inşa edilerek Fener Mahallesi bugünkü canlı yapısına kavuşmuştur. Günümüzde Fener Mahallesi, valilik konağı, çeşitli sosyal tesisler, işletmeler, spor alanları, yürüyüş yolları ve çocuk parkı gibi birçok imkanı barındırmaktadır. 278.000 metrekarelik bir alana yayılan mahalle, hala bir yerleşim yeri olarak kullanılmaktadır. Deniz Fenerinin Özellikleri: Zonguldak Feneri, 9 metre yüksekliğinde, tek katlı, yığma kagir bir yapıdır. Çatısı kırma çatı şeklinde olup Marsilya kiremitleriyle kaplıdır. T planlı bir yapıya sahip olan fenerin giriş kapısı ön cephededir. 1985 yılından itibaren elektrikle çalışmaktadır. 500 Watt gücündeki ışığı, 20 deniz mili uzaklıktan görülebilmektedir. Günümüzdeki Önemi: Zonguldak Feneri, hem denizcilik açısından önemli bir kılavuzluk görevi görmekte hem de bulunduğu Fener Mahallesi'nin sembollerinden biri haline gelmiştir. Fener Mahallesi, doğal güzellikleri, tarihi geçmişi ve kültürel özellikleriyle Zonguldak'ın korunması gereken önemli bir bölgesidir ve kentsel sit alanı olarak tescil edilmiştir. Özetle, Zonguldak Feneri sadece bir deniz feneri olmanın ötesinde, etrafında gelişen Fener Mahallesi'nin kimliğini oluşturan önemli bir tarihi yapıdır. Kömür madenciliğinin bölgedeki etkisiyle şekillenen bu mahalle, fenerin inşasıyla birlikte bugünkü adını almış ve zaman içinde Zonguldak'ın önemli yaşam alanlarından biri haline gelmiştir."
+                    }
+                },
+                en: {
+                    translation: {
+                        title: "About the Lighthouse",
+                        content: `
+The history of Zonguldak Lighthouse (Lighthouse) is closely linked to the development of the city of Zonguldak and especially the Fener neighborhood. Here is a detailed account: Establishment and Early Years: With the increase in coal production in Zonguldak, a residential area known as the “French Quarter” was designated between 1893-1896 for the French company executives and employees living in the region. This area formed the basis of today's Fener Neighborhood. The Zonguldak Lighthouse (Lighthouse) itself was built in 1908 at the end of this settlement, at a point overlooking the sea. With the construction of the lighthouse, the “French Quarter” became popularly known as the “Fener Quarter”. However, in official records, the name of the region is referred to as “Yayla Neighborhood”, inspired by its geographical structure. Development of Fener Neighborhood: Fener Neighborhood has always been an important settlement due to its location. It maintained its importance during the departure of the French from the region and the nationalization of coal production with the proclamation of the Republic. Beginning in the 1940s, housing units for public officials and workers began to be added to the neighborhood. In time, schools, bazaars, social and sports facilities were built in addition to the residences, and the Fener Neighborhood gained its current vibrant structure. Today, Fener Neighborhood has many facilities such as the governor's mansion, various social facilities, businesses, sports fields, walking paths and playgrounds. Spread over an area of 278,000 square meters`
+                    }
+                },
+                de: {
+                    translation: {
+                        title: "über den Leuchtturm",
+                        content: `Die Geschichte des Leuchtturms von Zonguldak ist eng mit der Entwicklung der Stadt Zonguldak und insbesondere des Viertels Fener verbunden. Hier ist ein detaillierter Bericht: Gründung und frühe Jahre: Mit dem Anstieg der Kohleförderung in Zonguldak wurde zwischen 1893 und 1896 für die in der Region lebenden Führungskräfte und Angestellten des französischen Unternehmens eine Siedlung mit der Bezeichnung „Französisches Viertel“ errichtet. Dieses Gebiet bildete die Grundlage des heutigen Fener-Viertels. Der Zonguldak-Leuchtturm selbst wurde 1908 am Ende dieser Siedlung an einem Punkt mit Blick auf das Meer errichtet. Mit dem Bau des Leuchtturms wurde das „Französische Viertel“ unter den Einwohnern als „Fener-Viertel“ bekannt. In den offiziellen Aufzeichnungen wird das Gebiet jedoch in Anlehnung an seine geografische Struktur als „Yayla-Viertel“ bezeichnet. Entwicklung des Fener-Viertels: Das Fener-Viertel war aufgrund seiner Lage schon immer eine wichtige Siedlung. Es behielt seine Bedeutung während des Abzugs der Franzosen aus der Region und der Verstaatlichung der Kohleförderung mit der Ausrufung der Republik. Ab den 1940er Jahren wurde das Viertel um Wohnungen für Beamte und Arbeiter erweitert. Im Laufe der Zeit wurden neben den Wohnhäusern auch Schulen, Basare, Sozial- und Sporteinrichtungen gebaut, und das Fener-Viertel erhielt seine heutige lebendige Struktur. Heute verfügt das Fener-Viertel über zahlreiche Einrichtungen wie die Villa des Gouverneurs, verschiedene soziale Einrichtungen, Geschäfte, Sportplätze, Wanderwege und Spielplätze. Verteilt auf eine Fläche von 278.000 Quadratmetern`
+                    }
+                },
+                ar: {
+                    translation: {
+                        title: "عن المنارة",
+                        content: `
+يرتبط تاريخ منارة زونغولداك (المنارة) ارتباطًا وثيقًا بتطور مدينة زونغولداك وخاصة حي فنر. فيما يلي سرد مفصل: التأسيس والسنوات الأولى: مع الزيادة في إنتاج الفحم في زونغولداك، تم تحديد مستوطنة تُعرف باسم ”الحي الفرنسي“ بين عامي 1893-1896 لمديري الشركة الفرنسية وموظفيها الذين يعيشون في المنطقة. شكلت هذه المنطقة أساس حي فنر الحالي. وقد بُنيت منارة زونغولداك (المنارة) نفسها في عام 1908 في نهاية هذه المستوطنة، في نقطة تطل على البحر. مع بناء المنارة، بدأ ”الحي الفرنسي“ يُعرف باسم ”حي فنر“ بين الناس. ومع ذلك، في السجلات الرسمية، يُشار إلى اسم المنطقة باسم ”حي يايلا“، مستوحى من تركيبتها الجغرافية. تطور حي فنر لطالما كان حي فنر مستوطنة مهمة بسبب موقعه. وقد حافظ على أهميته أثناء رحيل الفرنسيين من المنطقة وتأميم إنتاج الفحم مع إعلان الجمهورية. ومنذ أربعينيات القرن العشرين فصاعداً، أُضيفت إلى الحي وحدات سكنية للموظفين الحكوميين والعمال. وبمرور الوقت، تم بناء المدارس والبازارات والمرافق الاجتماعية والرياضية بالإضافة إلى المساكن، واكتسب حي فنر هيكله الحالي النابض بالحياة. واليوم، يضم حي فنر العديد من المرافق مثل قصر الحاكم، ومرافق اجتماعية متنوعة، ومحلات تجارية، وملاعب رياضية، وممرات للمشي وملاعب. يمتد على مساحة 278,000 متر مربع`
+                    }
+                }
+            }
+        }, function(err, t) {
+            updateContent();
+            updateAudioSource(i18next.language);
+        });
+
+    languageSelector.addEventListener('change', function () {
+        const selectedLanguage = languageSelector.value;
+        i18next.changeLanguage(selectedLanguage, function() {
+            updateContent();
+            updateAudioSource(selectedLanguage);
+        });
+    });
+
+    function updateContent() {
+        titleElement.textContent = i18next.t('title');
+        contentElement.textContent = i18next.t('content');
+    }
+
+    function updateAudioSource(lang) {
+        console.log("Dil değişti:", lang);
+        if (audioFiles[lang]) {
+            console.log("Ses dosyası yolu:", audioFiles[lang]);
+            audio.src = audioFiles[lang];
+            audio.load();
+            isPlaying = false;
+            playButton.style.display = 'inline';
+            pauseButton.style.display = 'none';
+            progressBar.style.width = '0%';
+        } else {
+            console.log("Bu dil için ses dosyası bulunamadı:", lang);
+        }
+    }
+
+    playButton.addEventListener('click', function () {
+        console.log("Oynatma butonuna tıklandı. isPlaying:", isPlaying);
+        if (!isPlaying) {
+            audio.addEventListener('canplaythrough', function() {
+                console.log("canplaythrough olayı tetiklendi");
+                audio.play();
+                playButton.style.display = 'none';
+                pauseButton.style.display = 'inline';
+                isPlaying = true;
+                updateProgress();
+                audio.removeEventListener('canplaythrough', arguments.callee);
+            });
+            if (audio.readyState >= 4) {
+                console.log("readyState >= 4, doğrudan oynatılıyor");
+                audio.play();
+                playButton.style.display = 'none';
+                pauseButton.style.display = 'inline';
+                isPlaying = true;
+                updateProgress();
+            } else {
+                console.log("readyState < 4, canplaythrough bekleniyor");
+            }
+        }
+    });
+
+    pauseButton.addEventListener('click', function () {
+        if (isPlaying) {
+            audio.pause();
+            playButton.style.display = 'inline';
+            pauseButton.style.display = 'none';
+            isPlaying = false;
+            clearInterval(audioInterval);
+        }
+    });
+
+    function updateProgress() {
+        if (isPlaying) {
+            audioInterval = setInterval(function () {
+                const progress = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = progress + '%';
+            }, 100);
+        } else {
+            clearInterval(audioInterval);
+        }
+    }
+
+    progressBar.addEventListener('click', function(event) {
+        const totalWidth = this.offsetWidth;
+        const clickPosition = event.offsetX;
+        const seekTime = (clickPosition / totalWidth) * audio.duration;
+        audio.currentTime = seekTime;
+    });
+
+    speedControl.addEventListener('change', function () {
+        audio.playbackRate = parseFloat(speedControl.value);
+    });
+
+    document.getElementById('nextButton').addEventListener('click', function() {
+        // Sonraki ses dosyasına geçiş mantığı (gerekirse ekleyin)
+        console.log("Sonraki ses dosyası");
+    });
+
+    document.getElementById('prevButton').addEventListener('click', function() {
+        // Önceki ses dosyasına geçiş mantığı (gerekirse ekleyin)
+        console.log("Önceki ses dosyası");
+    });
+</script>
+
+</body>
+</html>

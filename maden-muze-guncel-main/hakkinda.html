@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script src="https://unpkg.com/i18next@21.6.14/i18next.min.js"></script>
+    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonguldak Maden Müzesi</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Temel Stiller */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f2f2f2;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+        }
+        header, nav, footer {
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        header {
+            background-color: #444;
+            color: white;
+            padding: 20px;
+        }
+        nav {
+            background-color: #666;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        nav a:hover {
+            background-color: #888;
+        }
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .nav-text {
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .content-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .content-title {
+            font-size: 2em;
+            color: #444;
+            border-bottom: 3px solid #444;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .content-text {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        footer {
+            background-color: #444;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* Dil ve Ses Kontrolleri */
+        .controls-container {
+            background-color: #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: flex-start;
+        }
+        .language-selector label {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #222;
+        }
+        #language {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            flex-grow: 1;
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+        .player-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .player-button {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #222;
+        }
+        .progress-bar-container {
+            flex-grow: 1;
+            background-color: #ccc;
+            border-radius: 5px;
+            height: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background-color: #444;
+            height: 100%;
+            width: 0%;
+        }
+        #speedControl {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Zonguldak Maden Müzesi</h1>
+    <nav>
+        <a href="index.html">
+            <img src="hakkinda.jpg" alt="Hakkında" class="nav-icon">
+            <span class="nav-text">Hakkında</span>
+        </a>
+        <a href="konum.html">
+            <img src="harita.jpg" alt="Konum" class="nav-icon">
+            <span class="nav-text">Konum</span>
+        </a>
+        <a href="sergiler.html">
+            <img src="aktiviteler.jpg" alt="Aktiviteler" class="nav-icon">
+            <span class="nav-text">Aktiviteler</span>
+        </a>
+        <a href="galeri.html">
+            <img src="galeri.jpg" alt="Galeri" class="nav-icon">
+            <span class="nav-text">Galeri</span>
+        </a>
+    </nav>
+</header>
+
+<div class="controls-container">
+    <div class="language-selector">
+        <label for="language">Dil Seçin:</label>
+        <select id="language">
+            <option value="tr">Türkçe</option>
+            <option value="en">İngilizce</option>
+            <option value="ar">Arapça</option>
+            <option value="de">Almanca</option>
+        </select>
+    </div>
+
+    <div class="audio-player">
+        <div class="player-controls">
+            <button class="player-button" id="prevButton">⏮️</button>
+            <button class="player-button" id="playButton">▶️</button>
+            <button class="player-button" id="pauseButton" style="display: none;">⏸️</button>
+            <button class="player-button" id="nextButton">⏭️</button>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <select id="speedControl">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+        </select>
+    </div>
+</div>
+
+
+<footer>
+    <p>&copy; 2025 Zonguldak Maden Müzesi</p>
+</footer>
+
+
+
+<div class="content-section">
+    <h2 class="content-title" id="title">Hakkında Bilgi</h2>
+    <p class="content-text" id="content">Zonguldak Maden Müzesi (ZMM), Zonguldak Havzası’nda ve ülkenin endüstri öncüsü Zonguldak ili kent merkezinde yer almaktadır. Müze binası 7000 metrekarelik alan üzerine inşa edilerek, 09.12.2016 tarihinde Türkiye’nin ilk Maden Müzesi olarak hizmete açılmıştır.
+Maden Müzesi, 1000 metrekarelik kapalı sergi alanları, bahçe teşhir alanı ve 700 metre uzunluğunda galeri ile TTK eğitim tesislerinden oluşmaktadır. Zonguldak Maden Müzesi, çağdaş müzecilik anlayışı ile düzenlenen müze konsepti ile Zonguldak’ta taş kömürünün tarihine ışık tutmaktadır.
+ “Emeğin Başkenti Zonguldak”, sloganı doğrultusunda tasarlanmış olan fuayede, ziyaretçilere madenciliğin sosyal hayatla olan ilişkisi aktarılmaya çalışılmıştır. Bu doğrultuda E.K.İ. radyo evi araçları, çeşitli plaklar, film makineleri, Kömürspora ait şampiyonluk kupaları, ÇATES anı defteri gibi sosyal hayatla ilgili eserler sergilenmektedir. Ayrıca, maden işçilerinin alışverişlerini daha düşük fiyatlarla yaptıkları, Merkez Ekonoma adı verilen alışveriş merkezinde kullanılan kantar, yazarkasa gibi eserler sergilenmektedir.
+Giriş Kat Teşhir Salonunda; müze ziyaretçilerine, ülkemizde madenciliğin günümüze kadar olan tarihiyle ilgili bilgiler aktarılmaktadır. Ayrıca, Zonguldak kömür madenciliğinin adeta bir özeti olan, “E.K.İ. İnsan Gücü Eğitim Şube Müdürlüğü” eğitimcileri nezaretinde “15. Dönem Çırak Kursu” öğrencileri tarafından yapılan ‘’Zonguldak Havzası’’ isimli maket sergilenmektedir.
+Birinci kat teşhir salonunda; madencilikle ilgili yeraltı ölçüm cihazları ve tahlisiyecilik, kazı işleri ve kişisel koruyucu malzemeler, ölçüm işlemlerinde kullanılan aletler, iş kazaları ve meslek hastalıklarında risk değerlendirmeleri, atölyeler ve lavuarlar, insan gücü eğitim yayınları ve istatistik yıllıkları bölümlerine ait olan çeşitli eserler sergilenmektedir. Bu salonda sergilenen eserlerle, müze ziyaretçilerine madenciliğin iş bölümleri hakkında bilgiler aktarılmaktadır.
+İkinci kat teşhir salonunda ise ziyaretçilere kömür madeninin hangi evrelerden geçerek oluştuğu, oluşumunda ne gibi şartların gerekli olduğu ve oluşması için ne kadar zamana ihtiyaç duyduğu gibi konularla ilgili olarak kiosklar ve projeksiyon sunumları vasıtasıyla ayrıntılı bilgiler verilmektedir. Buna ek olarak çeşitli jeolojik zamanlardan kalma yaprak, gövde ve dal fosilleri sergilenmektedir. Ayrıca, kömür madeninin birçok farklı alanda hammadde olarak kullanılması ile ilgili ürün ağacı vitrini ziyaretçilerin izlenimine sunulmuştur.</p>
+</div>
+
+<footer>
+    <p>© 2025 Zonguldak Gökgöl Mağarası - Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+    const titleElement = document.getElementById('title');
+    const contentElement = document.getElementById('content');
+    const languageSelector = document.getElementById('language');
+    const playButton = document.getElementById('playButton');
+    const pauseButton = document.getElementById('pauseButton');
+    const progressBar = document.getElementById('progressBar');
+    const speedControl = document.getElementById('speedControl');
+    let audio = new Audio(); // Başlangıçta boş bir Audio nesnesi oluşturuyoruz
+    let isPlaying = false;
+    let audioInterval;
+
+    const audioFiles = {
+        tr: "hakkindatr.mp3",
+        en: "hakkindaeng.mp3",
+        de: "hakkindaalm.mp3",
+        ar: "hakkindaarab.mp3"
+    };
+
+    i18next
+        .use(i18nextBrowserLanguageDetector)
+        .init({
+            fallbackLng: 'tr',
+            debug: true,
+            resources: {
+                tr: {
+                    translation: {
+                        title: "Hakkında Bilgi",
+                        content: `Zonguldak Maden Müzesi (ZMM), Zonguldak Havzası’nda ve ülkenin endüstri öncüsü Zonguldak ili kent merkezinde yer almaktadır. Müze binası 7000 m2’lik alan üzerine inşa edilerek, 09.12.2016 tarihinde Türkiye’nin ilk Maden Müzesi olarak hizmete açılmıştır.
+Maden Müzesi, 1000 m2’ lik kapalı sergi alanları, bahçe teşhir alanı ve 700 m. uzunluğunda galeri ile TTK eğitim tesislerinden oluşmaktadır. Zonguldak Maden Müzesi, çağdaş müzecilik anlayışı ile düzenlenen müze konsepti ile Zonguldak’ta taş kömürünün tarihine ışık tutmaktadır.
+ “Emeğin Başkenti Zonguldak”, sloganı doğrultusunda tasarlanmış olan fuayede, ziyaretçilere madenciliğin sosyal hayatla olan ilişkisi aktarılmaya çalışılmıştır. Bu doğrultuda E.K.İ. radyo evi araçları, çeşitli plaklar, film makineleri, Kömürspora ait şampiyonluk kupaları, ÇATES anı defteri gibi sosyal hayatla ilgili eserler sergilenmektedir. Ayrıca, maden işçilerinin alışverişlerini daha düşük fiyatlarla yaptıkları, Merkez Ekonoma adı verilen alışveriş merkezinde kullanılan kantar, yazarkasa gibi eserler sergilenmektedir.
+Giriş Kat Teşhir Salonunda; müze ziyaretçilerine, ülkemizde madenciliğin günümüze kadar olan tarihiyle ilgili bilgiler aktarılmaktadır. Ayrıca, Zonguldak kömür madenciliğinin adeta bir özeti olan, “E.K.İ. İnsan Gücü Eğitim Şube Müdürlüğü” eğitimcileri nezaretinde “15. Dönem Çırak Kursu” öğrencileri tarafından yapılan ‘’Zonguldak Havzası’’ isimli maket sergilenmektedir.
+Birinci kat teşhir salonunda; madencilikle ilgili yeraltı ölçüm cihazları ve tahlisiyecilik, kazı işleri ve kişisel koruyucu malzemeler, ölçüm işlemlerinde kullanılan aletler, iş kazaları ve meslek hastalıklarında risk değerlendirmeleri, atölyeler ve lavuarlar, insan gücü eğitim yayınları ve istatistik yıllıkları bölümlerine ait olan çeşitli eserler sergilenmektedir. Bu salonda sergilenen eserlerle, müze ziyaretçilerine madenciliğin iş bölümleri hakkında bilgiler aktarılmaktadır.
+İkinci kat teşhir salonunda ise ziyaretçilere kömür madeninin hangi evrelerden geçerek oluştuğu, oluşumunda ne gibi şartların gerekli olduğu ve oluşması için ne kadar zamana ihtiyaç duyduğu gibi konularla ilgili olarak kiosklar ve projeksiyon sunumları vasıtasıyla ayrıntılı bilgiler verilmektedir. Buna ek olarak çeşitli jeolojik zamanlardan kalma yaprak, gövde ve dal fosilleri sergilenmektedir. Ayrıca, kömür madeninin birçok farklı alanda hammadde olarak kullanılması ile ilgili ürün ağacı vitrini ziyaretçilerin izlenimine sunulmuştur.`
+                    }
+                },
+                en: {
+                    translation: {
+                        title: "About the Museum",
+                        content: `
+Zonguldak Mining Museum (ZMM) is located in the Zonguldak Basin and in the city center of Zonguldak, the industrial pioneer of the country. The museum building was built on an area of 7000 square meters and opened on 09.12.2016 as Turkey's first Mining Museum.
+The Mining Museum consists of 1000 square meters of indoor exhibition areas, a garden exhibition area and a 700-meter-long gallery and TTK training facilities. Zonguldak Mining Museum sheds light on the history of hard coal in Zonguldak with its museum concept organized with a modern museum concept.
+ In the foyer designed in line with the slogan “Emeğin Başkenti Zonguldak”, the relationship between mining and social life is tried to be conveyed to the visitors. In this direction, artifacts related to social life such as E.K.İ. radio house vehicles, various records, movie machines, championship trophies belonging to Kömürspor, ÇATES memory book are exhibited. In addition, artifacts such as scales and cash registers used in the shopping center called Merkez Ekonoma, where mine workers made their purchases at lower prices, are exhibited.
+In the Ground Floor Exhibition Hall; museum visitors are informed about the history of mining in our country until today. In addition, the model named “Zonguldak Basin”, which is a summary of Zonguldak coal mining, made by the students of the “15th Period Apprentice Course” under the supervision of the trainers of the “E.K.İ. Manpower Training Branch Directorate”, is exhibited.
+In the first floor exhibition hall; various artifacts belonging to the departments of underground measurement devices related to mining and demining, excavation works and personal protective materials, tools used in measurement processes, risk assessments in occupational accidents and occupational diseases, workshops and lavuaries, manpower training publications and statistical yearbooks are exhibited. With the artifacts exhibited in this hall, museum visitors are informed about the business sectors of mining.
+In the second floor exhibition hall, visitors are given detailed information through kiosks and projection presentations on topics such as the stages through which coal mines are formed, what conditions are necessary for their formation and how much time is needed for their formation. In addition, fossils of leaves, stems and branches from various geological periods are exhibited. In addition, a product tree showcase on the use of coal as a raw material in many different fields is presented to the visitors.`
+                    }
+                },
+                de: {
+                    translation: {
+                        title: "Über das Museumsgebäude",
+                        content: `Das Zonguldak-Bergbaumuseum (ZMM) befindet sich im Zonguldak-Becken und im Stadtzentrum von Zonguldak, dem industriellen Pionier des Landes. Das Museumsgebäude wurde auf einer Fläche von 7000 Quadratmetern gebaut und am 09.12.2016 als erstes Bergbaumuseum der Türkei eröffnet.
+Das Bergbaumuseum besteht aus 1000 Quadratmetern Innenausstellungsflächen, einem Gartenausstellungsbereich und einem 700 Meter langen Stollen sowie TTK-Schulungseinrichtungen. Das Bergbaumuseum Zonguldak beleuchtet die Geschichte der Steinkohle in Zonguldak und ist mit einem modernen Museumskonzept ausgestattet.
+ In dem nach dem Motto „Emeğin Başkenti Zonguldak“ gestalteten Foyer wurde versucht, den Besuchern die Beziehung zwischen Bergbau und sozialem Leben zu vermitteln. In dieser Richtung werden Fahrzeuge des Funkhauses E.K.İ., verschiedene Schallplatten, Filmmaschinen, Meisterschaftstrophäen von Kömürspor und Werke, die mit dem gesellschaftlichen Leben in Verbindung stehen, wie z. B. das ÇATES-Gedächtnisbuch, ausgestellt. Darüber hinaus werden Artefakte wie Waagen und Registrierkassen ausgestellt, die im Einkaufszentrum Merkez Ekonoma verwendet wurden, in dem die Bergarbeiter ihre Einkäufe zu niedrigeren Preisen tätigten.
+In der Ausstellungshalle im Eingangsbereich werden die Museumsbesucher über die Geschichte des Bergbaus in unserem Land bis heute informiert. Außerdem wird das Modell „Zonguldak-Becken“ ausgestellt, das eine Zusammenfassung des Kohlebergbaus in Zonguldak darstellt und von den Schülern des „15. Lehrlingskurses“ unter der Aufsicht der Ausbilder der „E.K.İ. Manpower Training Branch Directorate“ angefertigt wurde.
+In der Ausstellungshalle im ersten Stock werden verschiedene Gegenstände aus den Bereichen Messgeräte für den Bergbau und die Minenräumung, Aushubarbeiten und persönliche Schutzausrüstungen, Werkzeuge für Messverfahren, Risikobewertungen bei Arbeitsunfällen und Berufskrankheiten, Werkstätten und Toiletten, Veröffentlichungen zur Ausbildung der Arbeitskräfte und statistische Jahrbücher ausgestellt. Anhand der in diesem Saal ausgestellten Artefakte werden die Museumsbesucher über die Arbeitsbereiche des Bergbaus informiert.
+In der Ausstellungshalle in der zweiten Etage erhalten die Besucher anhand von Kiosken und Projektionsvorführungen ausführliche Informationen zu Themen wie den Entstehungsphasen von Kohlebergwerken, den Bedingungen, die für ihre Entstehung erforderlich sind, und der Zeit, die für ihre Entstehung benötigt wird. Außerdem werden Fossilien von Blättern, Stämmen und Ästen aus verschiedenen geologischen Perioden ausgestellt. Darüber hinaus wird den Besuchern ein Produktbaum über die Verwendung von Steinkohle als Rohstoff in vielen verschiedenen Bereichen präsentiert.`
+                    }
+                },
+                ar: {
+                    translation: {
+                        title: "عن المتحف",
+                        content: `
+يقع متحف زونغولداق للتعدين (ZMM) في حوض زونغولداق وفي وسط مدينة زونغولداق، الرائدة في مجال الصناعة في البلاد. تم بناء مبنى المتحف على مساحة 7000 متر مربع وافتتح في 09.12.2016 كأول متحف تعدين في تركيا.
+يتألف متحف التعدين من 1000 متر مربع من مساحات العرض الداخلية، ومنطقة عرض في الحديقة، ومعرض بطول 700 متر ومرافق تدريب TTK. يسلط متحف زونغولداك للتعدين الضوء على تاريخ الفحم الصلب في زونغولداك بمفهوم المتحف المنظم بمفهوم المتحف الحديث.
+ وفي البهو المصمم بما يتماشى مع شعار ”Emeğin Başkenti Zonguldak“، تمت محاولة نقل العلاقة بين التعدين والحياة الاجتماعية للزوار. وفي هذا الاتجاه، عُرضت في هذا الاتجاه سيارات دار الإذاعة E.K.İ. ومختلف التسجيلات وآلات الأفلام وجوائز البطولات التي تخص كومورس سبور، والأعمال المتعلقة بالحياة الاجتماعية مثل كتاب ذاكرة تشاتيس. بالإضافة إلى ذلك، يتم عرض قطع أثرية مثل الموازين وآلات تسجيل النقود المستخدمة في مركز التسوق المسمى ميركيز إيكونوما، حيث كان عمال المناجم يقومون بشراء مشترياتهم بأسعار منخفضة.
+في قاعة العرض في المدخل؛ يتم تعريف زوار المتحف بتاريخ التعدين في بلدنا حتى اليوم. بالإضافة إلى ذلك، يتم عرض المجسم المسمى ”حوض زونغولداك“، وهو ملخص عن تعدين الفحم في زونغولداك، والذي صنعه طلاب ”دورة المتدربين للفترة الخامسة عشرة“ تحت إشراف مدربي ”مديرية فرع تدريب القوى العاملة“.
+في قاعة العرض في الطابق الأول؛ يتم عرض العديد من القطع الأثرية التابعة لأقسام أجهزة القياس تحت الأرض المتعلقة بالتعدين وإزالة الألغام وأعمال الحفر ومواد الحماية الشخصية والأدوات المستخدمة في عمليات القياس وتقييم المخاطر في الحوادث المهنية والأمراض المهنية والورش والحمامات ومطبوعات تدريب القوى العاملة والكتب الإحصائية السنوية. من خلال القطع الأثرية المعروضة في هذه القاعة، يتم تعريف زوار المتحف بأقسام العمل في التعدين.
+في قاعة العرض في الطابق الثاني، يتم تزويد الزوار بمعلومات مفصلة من خلال أكشاك وعروض إسقاط حول مواضيع مثل المراحل التي تتشكل من خلالها مناجم الفحم، والظروف المطلوبة لتكوينها والوقت اللازم لتكوينها. بالإضافة إلى ذلك، يتم عرض حفريات من الأوراق والسيقان والأغصان من مختلف الحقب الجيولوجية. بالإضافة إلى ذلك، يُعرض للزوار معرض شجرة المنتجات حول استخدام مناجم الفحم كمادة خام في العديد من المجالات المختلفة.
+`
+                    }
+                }
+            }
+        }, function(err, t) {
+            updateContent();
+            updateAudioSource(i18next.language); // Sayfa yüklendiğinde varsayılan dilin sesini yükle
+        });
+
+
+    languageSelector.addEventListener('change', function () {
+        const selectedLanguage = languageSelector.value;
+        i18next.changeLanguage(selectedLanguage, function() {
+            updateContent();
+            updateAudioSource(selectedLanguage); // Dil değiştiğinde ses kaynağını güncelle
+        });
+    });
+
+    function updateContent() {
+        titleElement.textContent = i18next.t('title');
+        contentElement.textContent = i18next.t('content');
+    }
+
+    function updateAudioSource(lang) {
+        if (audioFiles[lang]) {
+            audio.src = audioFiles[lang];
+            // İsteğe bağlı: Yeni ses kaynağı yüklendiğinde otomatik olarak çalmaya başla
+            // audio.play();
+            isPlaying = false;
+            playButton.style.display = 'inline';
+            pauseButton.style.display = 'none';
+            progressBar.style.width = '0%';
+        }
+    }
+
+    playButton.addEventListener('click', function () {
+        if (!isPlaying) {
+            audio.play();
+            playButton.style.display = 'none';
+            pauseButton.style.display = 'inline';
+            isPlaying = true;
+            updateProgress();
+        }
+    });
+
+    pauseButton.addEventListener('click', function () {
+        if (isPlaying) {
+            audio.pause();
+            playButton.style.display = 'inline';
+            pauseButton.style.display = 'none';
+            isPlaying = false;
+        }
+    });
+
+    function updateProgress() {
+        if (isPlaying) {
+            audioInterval = setInterval(function () {
+                const progress = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = progress + '%';
+
+                // Metin senkronizasyonu (isteğe bağlı, sizin ihtiyacınıza göre düzenleyin)
+                // if (audio.currentTime >= 0 && audio.currentTime < 10) {
+                //     contentElement.textContent = i18next.t('content');
+                // }
+                // if (audio.currentTime >= 10 && audio.currentTime < 20) {
+                //     contentElement.textContent = "Some new part of content"; // Sonraki metin bölümü
+                // }
+                // ... daha fazla koşul
+            }, 100);
+        } else {
+            clearInterval(audioInterval);
+        }
+    }
+
+    // Hızlı oynatma kontrolü
+    speedControl.addEventListener('change', function () {
+        audio.playbackRate = parseFloat(speedControl.value);
+    });
+
+    // İleri ve geri butonları (şu anda işlevsel değil, ses dosyaları arasında geçiş mantığı eklemeniz gerekir)
+    document.getElementById('nextButton').addEventListener('click', function() {
+        // Sonraki ses dosyasına geçiş mantığı (gerekirse ekleyin)
+        console.log("Sonraki ses dosyası");
+    });
+
+    document.getElementById('prevButton').addEventListener('click', function() {
+        // Önceki ses dosyasına geçiş mantığı (gerekirse ekleyin)
+        console.log("Önceki ses dosyası");
+    });
+</script>
+
+</body>
+</html>
